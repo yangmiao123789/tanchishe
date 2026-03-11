@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>兵马俑贪吃蛇 · 小小考古队</title>
+    <meta
+      name="description"
+      content="面向12岁以下儿童的兵马俑主题贪吃蛇：小小考古队修复兵马俑。支持键盘与触摸控制、陕西话语音反馈、新手模式与道具。"
+    />
+    <link rel="stylesheet" href="terracotta-snake.css" />
+  </head>
+  <body>
+    <div class="game-container" role="application" aria-label="兵马俑贪吃蛇游戏">
+      <header class="header">
+        <div class="score">
+          修复进度:
+          <span id="progressValue">0</span>
+          /100
+        </div>
+        <div class="score score-right">
+          当前分数:
+          <span id="scoreValue">0</span>
+        </div>
+      </header>
+
+      <div class="canvas-wrap">
+        <canvas
+          id="gameCanvas"
+          width="600"
+          height="400"
+          aria-label="游戏画布"
+        ></canvas>
+        <div class="overlay" id="overlay" aria-live="polite">
+          <div class="overlay-card">
+            <div class="overlay-title">小小考古队，出发！</div>
+            <div class="overlay-sub">
+              键盘方向键 / 触摸按钮控制，吃到“陶片/俑头/铜车马零件”来修复兵马俑。
+            </div>
+            <div class="overlay-actions">
+              <button class="btn primary" id="startBtn" type="button">
+                开始考古
+              </button>
+              <button class="btn" id="pauseBtn" type="button" disabled>
+                暂停
+              </button>
+            </div>
+            <label class="kidmode">
+              <input type="checkbox" id="kidMode" />
+              新手模式（撞墙只缩短2格，不会真的Game Over）
+            </label>
+            <div class="tips">
+              <div><strong>小提示</strong>：不能直接反向掉头。</div>
+              <div><strong>道具</strong>：每 50 分会出现“修复工具”。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <div class="tools">
+          工具:
+          <span id="toolsValue">0</span>
+          <span class="tools-sub" id="toolsDetail">（暂无）</span>
+        </div>
+        <div class="best">
+          最高分:
+          <span id="bestValue">0</span>
+        </div>
+      </footer>
+
+      <div class="mobile-controls" aria-label="移动端方向控制">
+        <button class="dir up" type="button" aria-label="向上">↑</button>
+        <button class="dir left" type="button" aria-label="向左">←</button>
+        <button class="dir down" type="button" aria-label="向下">↓</button>
+        <button class="dir right" type="button" aria-label="向右">→</button>
+      </div>
+
+      <div class="credits">
+        纯前端本地运行 · HTML5 Canvas / ES6 / CSS3（无需 CDN）
+      </div>
+    </div>
+
+    <script src="terracotta-snake.js"></script>
+  </body>
+</html>
+
